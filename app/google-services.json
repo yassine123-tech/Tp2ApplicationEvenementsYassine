@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "6577633551",
+    "project_id": "tp2applicationevenementyassine",
+    "storage_bucket": "tp2applicationevenementyassine.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:6577633551:android:4692f25b97c8bfc54da67a",
+        "android_client_info": {
+          "package_name": "com.example.tp2applicationevenementsyassine"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAvvEaE8ib8lWiUVmDEBPsLuZZ97FUjeic"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

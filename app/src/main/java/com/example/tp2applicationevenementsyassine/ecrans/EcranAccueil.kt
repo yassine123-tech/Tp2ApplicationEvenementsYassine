@@ -1,0 +1,55 @@
+package com.example.tp2applicationevenementsyassine.screens
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+
+@Composable
+fun EcranAccueil(
+    surVoirEvenements: () -> Unit,
+    surModifierCriteres: () -> Unit,
+    surDeconnexion: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = "Bienvenue !",
+            style = MaterialTheme.typography.headlineLarge
+        )
+
+        Spacer(modifier = Modifier.height(30.dp))
+
+        Button(
+            onClick = surVoirEvenements,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Voir les événements")
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Button(
+            onClick = surModifierCriteres,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Mes critères de recherche")
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        OutlinedButton(
+            onClick = surDeconnexion,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Déconnexion")
+        }
+    }
+}
