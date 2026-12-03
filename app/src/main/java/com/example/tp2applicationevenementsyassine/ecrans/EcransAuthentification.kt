@@ -1,3 +1,4 @@
+
 package com.example.tp2applicationevenementsyassine.screens
 
 import androidx.compose.foundation.layout.*
@@ -13,7 +14,9 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun EcranConnexion(
     surConnexion: (String, String) -> Unit,
-    surInscription: () -> Unit
+    surInscription: () -> Unit,
+    erreur: String? = null,
+    chargement: Boolean = false
 ) {
     var courriel by remember { mutableStateOf("") }
     var motDePasse by remember { mutableStateOf("") }
@@ -38,7 +41,8 @@ fun EcranConnexion(
             onValueChange = { courriel = it },
             label = { Text("Adresse courriel") },
             modifier = Modifier.fillMaxWidth(),
-            singleLine = true
+            singleLine = true,
+            enabled = !chargement
         )
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -49,20 +53,43 @@ fun EcranConnexion(
             label = { Text("Mot de passe") },
             visualTransformation = PasswordVisualTransformation(),
             modifier = Modifier.fillMaxWidth(),
-            singleLine = true
+            singleLine = true,
+            enabled = !chargement
         )
 
         Spacer(modifier = Modifier.height(24.dp))
 
         Button(
-            onClick = { surConnexion(courriel, motDePasse) },
+            onClick = {
+                surConnexion(courriel, motDePasse)
+            },
             modifier = Modifier.fillMaxWidth(),
-            enabled = courriel.isNotBlank() && motDePasse.isNotBlank()
+            enabled = courriel.isNotBlank() &&
+                    motDePasse.isNotBlank() &&
+                    !chargement
         ) {
             Text("Se connecter")
         }
 
-        TextButton(onClick = surInscription) {
+        if (chargement) {
+            Spacer(modifier = Modifier.height(16.dp))
+            CircularProgressIndicator()
+        }
+
+        if (erreur != null) {
+            Spacer(modifier = Modifier.height(12.dp))
+            Text(
+                text = erreur,
+                color = MaterialTheme.colorScheme.error
+            )
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        TextButton(
+            onClick = surInscription,
+            enabled = !chargement
+        ) {
             Text("Créer un compte")
         }
     }
@@ -71,7 +98,9 @@ fun EcranConnexion(
 @Composable
 fun EcranInscription(
     surInscription: (String, String) -> Unit,
-    surRetourConnexion: () -> Unit
+    surRetourConnexion: () -> Unit,
+    erreur: String? = null,
+    chargement: Boolean = false
 ) {
     var courriel by remember { mutableStateOf("") }
     var motDePasse by remember { mutableStateOf("") }
@@ -97,7 +126,8 @@ fun EcranInscription(
             onValueChange = { courriel = it },
             label = { Text("Adresse courriel") },
             modifier = Modifier.fillMaxWidth(),
-            singleLine = true
+            singleLine = true,
+            enabled = !chargement
         )
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -108,7 +138,8 @@ fun EcranInscription(
             label = { Text("Mot de passe") },
             visualTransformation = PasswordVisualTransformation(),
             modifier = Modifier.fillMaxWidth(),
-            singleLine = true
+            singleLine = true,
+            enabled = !chargement
         )
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -119,22 +150,44 @@ fun EcranInscription(
             label = { Text("Confirmer le mot de passe") },
             visualTransformation = PasswordVisualTransformation(),
             modifier = Modifier.fillMaxWidth(),
-            singleLine = true
+            singleLine = true,
+            enabled = !chargement
         )
 
         Spacer(modifier = Modifier.height(24.dp))
 
         Button(
-            onClick = { surInscription(courriel, motDePasse) },
+            onClick = {
+                surInscription(courriel, motDePasse)
+            },
             modifier = Modifier.fillMaxWidth(),
             enabled = courriel.isNotBlank() &&
                     motDePasse.length >= 6 &&
-                    motDePasse == confirmation
+                    motDePasse == confirmation &&
+                    !chargement
         ) {
             Text("S'inscrire")
         }
 
-        TextButton(onClick = surRetourConnexion) {
+        if (chargement) {
+            Spacer(modifier = Modifier.height(16.dp))
+            CircularProgressIndicator()
+        }
+
+        if (erreur != null) {
+            Spacer(modifier = Modifier.height(12.dp))
+            Text(
+                text = erreur,
+                color = MaterialTheme.colorScheme.error
+            )
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        TextButton(
+            onClick = surRetourConnexion,
+            enabled = !chargement
+        ) {
             Text("Retour à la connexion")
         }
     }

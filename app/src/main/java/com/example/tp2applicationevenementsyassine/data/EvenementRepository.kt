@@ -1,4 +1,5 @@
 package com.example.tp2applicationevenementsyassine.data
+
 import com.example.tp2applicationevenementsyassine.BuildConfig
 import kotlinx.coroutines.flow.Flow
 
@@ -7,14 +8,22 @@ class EvenementRepository(
     private val api: TicketMasterApi
 ) {
 
+    // Récupère les événements enregistrés localement.
     fun obtenirEvenementsLocaux(): Flow<List<EntiteEvenement>> {
         return dao.obtenirTous()
     }
 
+    // Récupère un événement à partir de son identifiant.
     suspend fun obtenirEvenement(id: String): EntiteEvenement? {
         return dao.obtenirParId(id)
     }
 
+    // Active ou désactive le statut favori d'un événement.
+    suspend fun basculerFavori(id: String) {
+        dao.basculerFavori(id)
+    }
+
+    // Récupère les événements depuis l'API Ticketmaster et actualise la base locale.
     suspend fun actualiserEvenements(
         criteres: CriteresRecherche
     ) {
@@ -38,13 +47,32 @@ class EvenementRepository(
         val evenements = reponse.embedded?.events.orEmpty()
             .mapNotNull { convertirEvenement(it) }
 
+        // Conserve les favoris avant de remplacer les événements.
+        val anciensFavoris = dao.obtenirFavorisPourActualisation()
+        val favorisParId = anciensFavoris.associateBy { it.id }
+
+        // Les événements récupérés conservent leur statut favori.
+        val nouveauxEvenements = evenements.map { evenement ->
+            evenement.copy(
+                favori = favorisParId.containsKey(evenement.id)
+            )
+        }
+
+        // Conserve également les favoris absents des nouveaux résultats de recherche.
+        val favorisAbsents = anciensFavoris.filter { ancienFavori ->
+            nouveauxEvenements.none { it.id == ancienFavori.id }
+        }
+
         dao.supprimerTous()
 
-        if (evenements.isNotEmpty()) {
-            dao.insererTous(evenements)
+        val evenementsAEnregistrer = nouveauxEvenements + favorisAbsents
+
+        if (evenementsAEnregistrer.isNotEmpty()) {
+            dao.insererTous(evenementsAEnregistrer)
         }
     }
 
+    // Convertit un événement reçu de Ticketmaster en entité Room.
     private fun convertirEvenement(
         evenement: EvenementApi
     ): EntiteEvenement? {
@@ -63,7 +91,7 @@ class EvenementRepository(
 
         return EntiteEvenement(
             id = id,
-            nom = evenement.name ?: "Évènement sans nom",
+            nom = evenement.name ?: "Événement sans nom",
             imageUrl = image,
             date = debut?.localDate,
             heure = debut?.localTime,

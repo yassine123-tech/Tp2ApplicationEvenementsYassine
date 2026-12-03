@@ -1,0 +1,86 @@
+package com.example.tp2applicationevenementsyassine.viewmodel
+
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.tp2applicationevenementsyassine.data.EvenementDatabase
+import com.example.tp2applicationevenementsyassine.data.EvenementRepository
+import com.example.tp2applicationevenementsyassine.data.InstanceRetrofit
+import com.example.tp2applicationevenementsyassine.data.CriteresRecherche
+import com.example.tp2applicationevenementsyassine.data.EntiteEvenement
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+
+data class EtatEvenements(
+    val evenements: List<EntiteEvenement> = emptyList(),
+    val chargement: Boolean = false,
+    val erreur: String? = null
+)
+
+class EvenementsViewModel(
+    application: Application
+) : AndroidViewModel(application) {
+
+    private val dao = EvenementDatabase
+        .obtenirInstance(application)
+        .evenementDao()
+
+    private val repository = EvenementRepository(
+        dao = dao,
+        api = InstanceRetrofit.api
+    )
+
+    private val _etat = MutableStateFlow(EtatEvenements())
+    val etat: StateFlow<EtatEvenements> = _etat.asStateFlow()
+
+    init {
+        // Observe automatiquement les changements de la base de données locale.
+        viewModelScope.launch {
+            repository.obtenirEvenementsLocaux().collect { evenements ->
+                _etat.value = _etat.value.copy(
+                    evenements = evenements
+                )
+            }
+        }
+    }
+
+    // Récupère les événements correspondant aux critères de recherche.
+    fun actualiserEvenements(criteres: CriteresRecherche) {
+        viewModelScope.launch {
+            _etat.value = _etat.value.copy(
+                chargement = true,
+                erreur = null
+            )
+
+            try {
+                repository.actualiserEvenements(criteres)
+
+                _etat.value = _etat.value.copy(
+                    chargement = false,
+                    erreur = null
+                )
+            } catch (e: Exception) {
+                _etat.value = _etat.value.copy(
+                    chargement = false,
+                    erreur = e.localizedMessage
+                        ?: "Impossible de récupérer les événements."
+                )
+            }
+        }
+    }
+
+    // Modifie le statut favori d'un événement.
+    fun basculerFavori(id: String) {
+        viewModelScope.launch {
+            try {
+                repository.basculerFavori(id)
+            } catch (e: Exception) {
+                _etat.value = _etat.value.copy(
+                    erreur = "Impossible de modifier le favori."
+                )
+            }
+        }
+    }
+}

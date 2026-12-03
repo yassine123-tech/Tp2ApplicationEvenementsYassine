@@ -24,5 +24,8 @@ data class EntiteEvenement(
     val devise: String?,
     val debutVente: String?,
     val informations: String?,
-    val urlBilletterie: String?
+    val urlBilletterie: String?,
+
+    // Indique si l'événement est ajouté aux favoris.
+    val favori: Boolean = false
 )

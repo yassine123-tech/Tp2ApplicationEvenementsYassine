@@ -1,3 +1,4 @@
+
 package com.example.tp2applicationevenementsyassine.data
 
 import com.google.gson.annotations.SerializedName
@@ -60,12 +61,16 @@ data class ImageApi(
 data class ClassificationApi(
     val segment: SegmentApi?,
     val genre: GenreApi?,
-    val family: FamilyApi?
+    val family: Boolean? = null
 )
 
-data class SegmentApi(val name: String?)
-data class GenreApi(val name: String?)
-data class FamilyApi(val name: String?)
+data class SegmentApi(
+    val name: String?
+)
+
+data class GenreApi(
+    val name: String?
+)
 
 data class PriceRangeApi(
     val type: String?,
@@ -85,8 +90,13 @@ data class VenueApi(
     val country: CountryApi?
 )
 
-data class AddressApi(val line1: String?)
-data class CityApi(val name: String?)
+data class AddressApi(
+    val line1: String?
+)
+
+data class CityApi(
+    val name: String?
+)
 
 data class CountryApi(
     val name: String?,
