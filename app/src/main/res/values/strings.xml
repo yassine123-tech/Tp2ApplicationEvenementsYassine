@@ -1,3 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Tp2ApplicationEvenementsYassine</string>
+
+    <!-- Écran d'accueil -->
+    <string name="welcome">Bienvenue</string>
+    <string name="search_events">Voir les événements</string>
+    <string name="my_search_criteria">Mes critères de recherche</string>
+    <string name="enable_dark_mode">Activer le mode sombre</string>
+    <string name="enable_light_mode">Activer le mode clair</string>
+    <string name="logout">Déconnexion</string>
+
+    <!-- Authentification -->
+    <string name="connexion">Connexion</string>
+    <string name="adresse_courriel">Adresse courriel</string>
+    <string name="mot_de_passe">Mot de passe</string>
+    <string name="se_connecter">Se connecter</string>
+    <string name="creer_compte">Créer un compte</string>
+    <string name="confirmer_mot_de_passe">Confirmer le mot de passe</string>
+    <string name="sinscrire">S’inscrire</string>
+    <string name="retour_connexion">Retour à la connexion</string>
+
+    <!-- Critères de recherche -->
+    <string name="criteres_recherche">Critères de recherche</string>
+    <string name="pays_code_iso">Pays (code ISO)</string>
+    <string name="categorie">Catégorie</string>
+    <string name="langue">Langue</string>
+    <string name="ville">Ville</string>
+    <string name="date_debut">Date de début</string>
+    <string name="date_fin">Date de fin</string>
+    <string name="mot_cle">Mot-clé</string>
+    <string name="rechercher">Rechercher</string>
+    <string name="retour">Retour</string>
+
+    <!-- Liste des événements -->
+    <string name="evenements">Événements</string>
+    <string name="rechercher_evenement">Rechercher un événement</string>
+    <string name="afficher_tous">Afficher tous</string>
+    <string name="favoris_seulement">Favoris seulement</string>
+    <string name="date_croissante">Date croissante</string>
+    <string name="date_decroissante">Date décroissante</string>
+    <string name="actualiser">Actualiser</string>
+    <string name="aucun_evenement">Aucun événement trouvé.</string>
+
+    <!-- Cartes et détails des événements -->
+    <string name="description_image_evenement">Image de %1$s</string>
+    <string name="date_evenement">Date : %1$s</string>
+    <string name="heure_evenement">Heure : %1$s</string>
+    <string name="statut_evenement">Statut : %1$s</string>
+    <string name="categorie_evenement">Catégorie : %1$s</string>
+    <string name="genre_evenement">Genre : %1$s</string>
+    <string name="salle_evenement">Salle : %1$s</string>
+    <string name="adresse_evenement">Adresse : %1$s</string>
+    <string name="ville_evenement">Ville : %1$s</string>
+    <string name="pays_evenement">Pays : %1$s</string>
+    <string name="prix_minimum">Prix minimum : %1$s %2$s</string>
+    <string name="prix_maximum">Prix maximum : %1$s %2$s</string>
+    <string name="debut_ventes">Début des ventes : %1$s</string>
+    <string name="informations_evenement">Informations : %1$s</string>
+    <string name="afficher_google_maps">Afficher le lieu sur Google Maps</string>
+    <string name="acheter_billets">Acheter des billets</string>
+
+    <!-- Valeurs par défaut -->
+    <string name="non_precisee">Non précisée</string>
+    <string name="non_precise">Non précisé</string>
+
+
+    <!-- messages validation -->
+    <string name="courriel_invalide">Veuillez saisir une adresse courriel valide.</string>
+    <string name="mot_de_passe_court">Le mot de passe doit contenir au moins 6 caractères.</string>
+    <string name="mots_de_passe_differents">Les mots de passe ne correspondent pas.</string>
+    <string name="chargement_authentification">Authentification en cours...</string>
+    <string name="chargement_evenements">Chargement des événements...</string>
+    <string name="ajout_favoris">Événement ajouté aux favoris.</string>
+    <string name="retrait_favoris">Événement retiré des favoris.</string>
+    <string name="annuler">Annuler</string>
+
 </resources>

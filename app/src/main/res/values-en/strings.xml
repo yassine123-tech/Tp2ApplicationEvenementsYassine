@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tp2ApplicationEvenementsYassine</string>
+
+    <!-- Home screen -->
+    <string name="welcome">Welcome</string>
+    <string name="search_events">View events</string>
+    <string name="my_search_criteria">My search criteria</string>
+    <string name="enable_dark_mode">Enable dark mode</string>
+    <string name="enable_light_mode">Enable light mode</string>
+    <string name="logout">Log out</string>
+
+    <!-- Authentication -->
+    <string name="connexion">Login</string>
+    <string name="adresse_courriel">Email address</string>
+    <string name="mot_de_passe">Password</string>
+    <string name="se_connecter">Log in</string>
+    <string name="creer_compte">Create an account</string>
+    <string name="confirmer_mot_de_passe">Confirm password</string>
+    <string name="sinscrire">Sign up</string>
+    <string name="retour_connexion">Back to login</string>
+
+    <!-- Search criteria -->
+    <string name="criteres_recherche">Search criteria</string>
+    <string name="pays_code_iso">Country (ISO code)</string>
+    <string name="categorie">Category</string>
+    <string name="langue">Language</string>
+    <string name="ville">City</string>
+    <string name="date_debut">Start date</string>
+    <string name="date_fin">End date</string>
+    <string name="mot_cle">Keyword</string>
+    <string name="rechercher">Search</string>
+    <string name="retour">Back</string>
+
+    <!-- Events list -->
+    <string name="evenements">Events</string>
+    <string name="rechercher_evenement">Search for an event</string>
+    <string name="afficher_tous">Show all</string>
+    <string name="favoris_seulement">Favorites only</string>
+    <string name="date_croissante">Date ascending</string>
+    <string name="date_decroissante">Date descending</string>
+    <string name="actualiser">Refresh</string>
+    <string name="aucun_evenement">No events found.</string>
+
+    <!-- Event cards and details -->
+    <string name="description_image_evenement">Image of %1$s</string>
+    <string name="date_evenement">Date: %1$s</string>
+    <string name="heure_evenement">Time: %1$s</string>
+    <string name="statut_evenement">Status: %1$s</string>
+    <string name="categorie_evenement">Category: %1$s</string>
+    <string name="genre_evenement">Genre: %1$s</string>
+    <string name="salle_evenement">Venue: %1$s</string>
+    <string name="adresse_evenement">Address: %1$s</string>
+    <string name="ville_evenement">City: %1$s</string>
+    <string name="pays_evenement">Country: %1$s</string>
+    <string name="prix_minimum">Minimum price: %1$s %2$s</string>
+    <string name="prix_maximum">Maximum price: %1$s %2$s</string>
+    <string name="debut_ventes">Sales start: %1$s</string>
+    <string name="informations_evenement">Information: %1$s</string>
+    <string name="afficher_google_maps">Show location on Google Maps</string>
+    <string name="acheter_billets">Buy tickets</string>
+
+    <!-- Default values -->
+    <string name="non_precisee">Not specified</string>
+    <string name="non_precise">Not specified</string>
+
+
+    <!-- Messages Validation -->
+    <string name="courriel_invalide">Please enter a valid email address.</string>
+    <string name="mot_de_passe_court">The password must contain at least 6 characters.</string>
+    <string name="mots_de_passe_differents">The passwords do not match.</string>
+    <string name="chargement_authentification">Authenticating...</string>
+    <string name="chargement_evenements">Loading events...</string>
+    <string name="ajout_favoris">Event added to favorites.</string>
+    <string name="retrait_favoris">Event removed from favorites.</string>
+    <string name="annuler">Undo</string>
+
+</resources>
