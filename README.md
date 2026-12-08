@@ -23,7 +23,7 @@ Les tâches effectuées comprennent :
 - Intégration de Google Maps.
 - Ajout d'un bouton permettant d'accéder à la page officielle de Ticketmaster pour acheter des billets.
 - Intégration de Firebase Authentication.
-- Intégration partielle de Cloud Firestore.
+- Intégration complète Firestore.
 - Gestion des thèmes clair et sombre.
 - Gestion des ressources françaises et anglaises.
 - Ajout des animations et des effets sonores.
@@ -32,9 +32,7 @@ Les tâches effectuées comprennent :
 
 ## 2. Fonctionnalités requises manquantes
 
-La majorité des fonctionnalités obligatoires du travail pratique ont été implémentées.
-
-La seule fonctionnalité qui n'est pas entièrement finalisée concerne Cloud Firestore. Son intégration est partielle et certaines fonctionnalités de persistance distante ne sont pas complétées à 100 %.
+Aucune fonctionnalité requise ne manque. Toutes les fonctionnalités obligatoires ont été implémentées.
 
 ## 3. Fonctionnalités supplémentaires
 
@@ -77,8 +75,7 @@ Les fonctionnalités supplémentaires suivantes ont été développées :
 
 ### Animations et effets sonores
 
-- Ajouter des animations pour améliorer les interactions.
-- Ajouter des effets sonores lors de l'interaction avec l'étoile des favoris.
+- Ajouter un effet sonore et animation lors de l'interaction avec l'étoile des favoris.
 
 ### Expérience utilisateur
 
@@ -87,3 +84,9 @@ Les fonctionnalités supplémentaires suivantes ont été développées :
 - Indicateurs de chargement.
 - Messages de confirmation et Snackbars.
 - Possibilité d'annuler certaines actions.
+
+### Personnalisation de la typographie et des formes
+
+- Ajout d'une typographie cursive personnalisée.
+- Personnalisation des styles de texte avec Material 3.
+- Création de formes personnalisées pour les composants de l'interface.
