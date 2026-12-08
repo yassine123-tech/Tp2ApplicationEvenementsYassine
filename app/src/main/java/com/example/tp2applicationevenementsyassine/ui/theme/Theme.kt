@@ -1,4 +1,3 @@
-
 package com.example.tp2applicationevenementsyassine.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -10,20 +9,27 @@ import androidx.compose.ui.graphics.Color
 
 private val CouleursClaires = lightColorScheme(
     primary = BleuPrincipal,
+    onPrimary = Color.White,
     secondary = BleuSecondaire,
+    onSecondary = Color.White,
+    tertiary = VertSucces,
     background = FondClair,
+    onBackground = TextePrincipal,
     surface = SurfaceClaire,
-    error = RougeErreur
+    onSurface = TextePrincipal,
+    error = RougeErreur,
+    onError = Color.White
 )
 
 private val CouleursSombres = darkColorScheme(
     primary = BleuSecondaire,
-    secondary = BleuPrincipal,
-    background = Color(0xFF121212),
-    surface = Color(0xFF1E1E1E),
     onPrimary = Color.Black,
+    secondary = BleuPrincipal,
     onSecondary = Color.White,
+    tertiary = Color(0xFF81C784),
+    background = Color(0xFF121212),
     onBackground = Color.White,
+    surface = Color(0xFF1E1E1E),
     onSurface = Color.White,
     error = Color(0xFFCF6679),
     onError = Color.Black
@@ -40,7 +46,8 @@ fun EvenementsTheme(
         } else {
             CouleursClaires
         },
-        typography = androidx.compose.material3.Typography(),
+        typography = TypographiePersonnalisee,
+        shapes = FormesPersonnalisees,
         content = content
     )
 }

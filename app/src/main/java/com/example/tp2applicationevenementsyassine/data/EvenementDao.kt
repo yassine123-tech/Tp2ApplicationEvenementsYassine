@@ -21,6 +21,10 @@ interface EvenementDao {
     @Query("SELECT * FROM evenements WHERE favori = 1")
     suspend fun obtenirFavorisPourActualisation(): List<EntiteEvenement>
 
+    // Retire localement le statut favori de tous les événements.
+    @Query("UPDATE evenements SET favori = 0")
+    suspend fun retirerTousLesFavoris()
+
     // Insère les événements ou remplace ceux qui possèdent déjà le même identifiant.
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insererTous(evenements: List<EntiteEvenement>)
